@@ -12,11 +12,12 @@ export const assetTypes = [
   { id: "personal", label: "Personal Loan" },
 ] as const satisfies readonly QuizOption[]
 
-export const purchaseTimelines = [
-  { id: "asap", label: "As soon as possible" },
-  { id: "1month", label: "Within 1 month" },
-  { id: "3months", label: "1-3 months" },
-  { id: "exploring", label: "Just exploring options" },
+export const financeAmounts = [
+  { id: "under20k", label: "Under $20,000" },
+  { id: "20-50k", label: "$20,000 - $50,000" },
+  { id: "50-100k", label: "$50,000 - $100,000" },
+  { id: "100-150k", label: "$100,000 - $150,000" },
+  { id: "150kplus", label: "$150,000+" },
 ] as const satisfies readonly QuizOption[]
 
 export const applicantTypes = [
@@ -33,12 +34,10 @@ export const creditHistories = [
   { id: "unsure", label: "Not sure" },
 ] as const satisfies readonly QuizOption[]
 
-export const financeAmounts = [
-  { id: "under20k", label: "Under $20,000" },
-  { id: "20-50k", label: "$20,000 - $50,000" },
-  { id: "50-100k", label: "$50,000 - $100,000" },
-  { id: "100-150k", label: "$100,000 - $150,000" },
-  { id: "150kplus", label: "$150,000+" },
+export const depositOptions = [
+  { id: "yes", label: "Yes, a deposit or trade-in" },
+  { id: "no", label: "No, I'd like to borrow the full amount" },
+  { id: "unsure", label: "Not sure yet" },
 ] as const satisfies readonly QuizOption[]
 
 export const quizQuestions = [
@@ -48,25 +47,25 @@ export const quizQuestions = [
     options: assetTypes,
   },
   {
-    key: "purchaseTimeline",
-    title: "When are you looking to buy?",
-    options: purchaseTimelines,
+    key: "financeAmount",
+    title: "Roughly how much would you like to borrow?",
+    options: financeAmounts,
   },
   {
     key: "applicantType",
-    title: "Which best describes your situation?",
+    title: "How do you earn your income?",
     options: applicantTypes,
   },
   {
     key: "creditHistory",
     title: "How would you describe your credit history?",
-    description: "All credit types are welcome. This just helps us match you with the right lenders.",
+    description: "Be honest - it helps us estimate your rate accurately. This is not a credit check.",
     options: creditHistories,
   },
   {
-    key: "financeAmount",
-    title: "Roughly how much would you like to borrow?",
-    options: financeAmounts,
+    key: "deposit",
+    title: "Will you be putting money down?",
+    options: depositOptions,
   },
 ] as const
 
@@ -75,10 +74,10 @@ export type QuizAnswers = Record<QuizAnswerKey, string>
 
 export const answerLabels: Record<QuizAnswerKey, string> = {
   assetType: "Finance Type",
-  purchaseTimeline: "Timeline",
-  applicantType: "Situation",
-  creditHistory: "Credit History",
   financeAmount: "Loan Amount",
+  applicantType: "Income",
+  creditHistory: "Credit History",
+  deposit: "Deposit / Trade-in",
 }
 
 export function getOptionLabel(key: QuizAnswerKey, id: string) {

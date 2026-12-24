@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { business } from "@/lib/business"
-import { answerLabels, getOptionLabel, quizQuestions, type QuizAnswerKey } from "@/lib/quiz-options"
+import { estimateRateTier } from "@/lib/eligibility"
+import { answerLabels, getOptionLabel, quizQuestions, type QuizAnswerKey, type QuizAnswers } from "@/lib/quiz-options"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -33,6 +34,8 @@ export async function POST(request: Request) {
     answerLines.push(`${answerLabels[key]}: ${label}`)
   }
 
+  const tier = estimateRateTier(answers as QuizAnswers)
+
   const name = readString(contactInfo.name, 100)
   const email = readString(contactInfo.email, 200)
   const phone = readString(contactInfo.phone, 30)
@@ -56,6 +59,7 @@ Additional Message: ${message || "None provided"}
 QUIZ RESPONSES
 --------------
 ${answerLines.join("\n")}
+Estimated Rate Tier (shown to customer): ${tier.label}
 
 ---
 Submitted via quiz.spidifinance.com.au

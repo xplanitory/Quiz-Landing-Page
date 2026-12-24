@@ -7,9 +7,9 @@ const _inter = Inter({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Finance Quiz | Car, Bike, Equipment & Personal Loans',
+  title: 'Check Your Rate & Eligibility in 2 Minutes | Finance Quiz',
   description:
-    'Take a 2-minute quiz to find finance for your next car, motorcycle, ute, truck, equipment, caravan, boat or personal loan. All credit histories welcome.',
+    'Answer five quick questions to check your eligibility and see your estimated rate tier for car, motorcycle, ute, truck, equipment, caravan, boat or personal loans. No credit check.',
   generator: 'v0.app',
   icons: {
     icon: [
