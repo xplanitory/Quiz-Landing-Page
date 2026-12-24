@@ -1,14 +1,15 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Inter, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
+const _inter = Inter({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Asset Finance Quiz | Spidi Finance',
-  description: 'Find out which asset finance solution is right for you. Take our quick 2-minute quiz and get personalized recommendations from Spidi Finance.',
+  title: 'Finance Quiz | Car, Bike, Equipment & Personal Loans',
+  description:
+    'Take a 2-minute quiz to find finance for your next car, motorcycle, ute, truck, equipment, caravan, boat or personal loan. All credit histories welcome.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -29,13 +30,17 @@ export const metadata: Metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  themeColor: '#f3f5f8',
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
+    <html lang="en-AU" className="bg-background">
       <body className="font-sans antialiased bg-background">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
