@@ -61,28 +61,35 @@ ${answerLines.join("\n")}
 Submitted via quiz.spidifinance.com.au
   `.trim()
 
-  try {
-    if (process.env.RESEND_API_KEY) {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        },
-        body: JSON.stringify({
-          from: "Finance Quiz <onboarding@resend.dev>",
-          to: [business.email],
-          subject: `New Finance Enquiry from ${name.replace(/[\r\n]/g, " ")}`,
-          text: emailContent,
-          reply_to: email,
-        }),
-      })
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) {
+    console.error("Quiz submission rejected: RESEND_API_KEY is not configured")
+    return NextResponse.json({ error: "Email service is not configured" }, { status: 503 })
+  }
 
-      if (!res.ok) {
-        console.error("Failed to send email via Resend:", await res.text())
-      }
-    } else {
-      console.log(`NEW QUIZ SUBMISSION (no email service configured) - send to ${business.email}\n${emailContent}`)
+  // The sender must be on a domain verified in Resend (spidifinance.com.au).
+  const from = process.env.RESEND_FROM_EMAIL || "Finance Quiz <enquiries@spidifinance.com.au>"
+  const to = process.env.ENQUIRY_TO_EMAIL || business.email
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        subject: `New Finance Enquiry from ${name.replace(/[\r\n]/g, " ")}`,
+        text: emailContent,
+        reply_to: email,
+      }),
+    })
+
+    if (!res.ok) {
+      console.error("Failed to send email via Resend:", res.status, await res.text())
+      return NextResponse.json({ error: "Failed to send enquiry" }, { status: 502 })
     }
 
     return NextResponse.json({ success: true })
