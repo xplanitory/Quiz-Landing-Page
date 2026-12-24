@@ -233,7 +233,7 @@ export function AssetFinanceQuiz() {
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             Your eligibility result
           </p>
-          <h2 className="text-4xl font-extrabold uppercase leading-tight tracking-tight text-accent text-balance md:text-6xl">
+          <h2 className="text-4xl font-extrabold uppercase leading-tight tracking-tight text-success text-balance md:text-6xl">
   {tier.headline}
   </h2>
           <p className="max-w-xl leading-relaxed text-muted-foreground text-pretty">{tier.summary}</p>
