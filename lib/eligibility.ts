@@ -22,7 +22,7 @@ export const rateTiers: Record<RateTierId, RateTier> = {
     id: "near-prime",
     position: 1,
     label: "Competitive",
-    headline: "You look likely to qualify for competitive rates",
+    headline: "You qualify for a market leading rate",
     summary: "Several lenders on our panel suit your profile. A broker can confirm the best fit.",
   },
   specialist: {
