@@ -15,7 +15,7 @@ export const rateTiers: Record<RateTierId, RateTier> = {
     id: "prime",
     position: 0,
     label: "Prime",
-    headline: "You look likely to qualify for our lowest rate tier",
+    headline: "You qualify for a market leading rate",
     summary: "Your profile matches what lenders look for when offering their sharpest rates.",
   },
   "near-prime": {

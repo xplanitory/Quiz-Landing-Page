@@ -235,6 +235,10 @@ export function AssetFinanceQuiz() {
           </p>
           <h2 className="text-3xl font-semibold text-foreground text-balance md:text-4xl">{tier.headline}</h2>
           <p className="max-w-xl leading-relaxed text-muted-foreground text-pretty">{tier.summary}</p>
+          <p className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
+            <Clock className="h-4 w-4 text-accent" aria-hidden="true" />
+            A broker will respond within 60 minutes during business hours
+          </p>
         </div>
 
         <Card className="flex flex-col gap-6 border-border bg-card p-6 md:p-8">
@@ -254,7 +258,7 @@ export function AssetFinanceQuiz() {
           <div className="mb-6 flex flex-col gap-2">
             <h3 className="text-xl font-semibold text-foreground">Get your personalised rate</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              A broker will confirm your exact rate and repayments from our lender panel, usually the same day.
+              A broker will confirm your exact rate and repayments from our lender panel within 60 minutes during business hours.
             </p>
           </div>
 
